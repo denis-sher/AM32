@@ -46,9 +46,7 @@ void ADC_Init(void)
 #ifdef PA2_VOLTAGE
     gpio_mode_QUICK(GPIOA, GPIO_MODE_ANALOG, GPIO_PULL_NONE, GPIO_PINS_2);
 #else
-    gpio_mode_QUICK(GPIOA, GPIO_MODE_INPUT, GPIO_PULL_DOWN, CURRENT_ADC_PIN);
-      // Explicitly enable PA2 internal pull-down
-    GPIOA->pull = (GPIOA->pull & ~(3U << 4)) | (2U << 4);
+    gpio_mode_QUICK(GPIOA, GPIO_MODE_ANALOG, GPIO_PULL_NONE, CURRENT_ADC_PIN);
 #endif
     gpio_mode_QUICK(GPIOA, GPIO_MODE_ANALOG, GPIO_PULL_NONE, VOLTAGE_ADC_PIN);
 #ifdef USE_NTC
