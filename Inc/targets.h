@@ -45,8 +45,10 @@
 // #define GD32SKYSTARS25
 // #define GD32SKYSTARS30
 // #define GD32SKYSTARS40
-// #define EPROPELLED_G431_CAN
-// #define EPROPELLED_4in1_G431_CAN
+// #define EPROPELLED_6S_G431_CAN
+// #define EPROPELLED_12S_G431_CAN
+// #define EPROPELLED_6S_4in1_G431_CAN
+// #define EPROP_SKYLARK_6S_G431_CAN
 
 #endif
 
@@ -57,9 +59,9 @@
 // #define USE_ADC_INPUT
 // #define USE_ALKAS_DEBUG_LED
 
-#ifdef EPROPELLED_G431_CAN
-#define FIRMWARE_NAME "EPROPG4_40A"
-#define FILE_NAME "EPROPELLED_G431_CAN"
+#ifdef EPROPELLED_6S_G431_CAN
+#define FIRMWARE_NAME "EP G4_6S"
+#define FILE_NAME "EPROPELLED_6S_G431_CAN"
 #define DRONECAN_SUPPORT 1
 #define DRONECAN_NODE_NAME "com.epropelled.esc"
 #define DEAD_TIME 120
@@ -70,13 +72,30 @@
 #define CURRENT_OFFSET            1650
 #define MILLIVOLT_PER_AMP         -9      // Really it is 8.8; negative because current polarity is inverted on Single ESC
 #define TARGET_VOLTAGE_DIVIDER    107
-#define USE_LMT87
+#define USE_MCP9700
 #define HAVE_CONVERT_TEMPERATURE
 #endif
 
-#ifdef EPROPELLED_4in1_G431_CAN
-#define FIRMWARE_NAME "EPROPG4_40A"
-#define FILE_NAME "EPROPELLED_4in1_G431_CAN"
+#ifdef EPROPELLED_12S_G431_CAN
+#define FIRMWARE_NAME "EP_G4_12S"
+#define FILE_NAME "EPROPELLED_12S_G431_CAN"
+#define DRONECAN_SUPPORT 1
+#define DRONECAN_NODE_NAME "com.epropelled.esc"
+#define DEAD_TIME 120
+#define HARDWARE_GROUP_G4_G
+#define TARGET_STALL_PROTECTION_INTERVAL 20000
+#define USE_SERIAL_TELEMETRY
+#define USE_RGB_LED
+#define CURRENT_OFFSET            1650
+#define MILLIVOLT_PER_AMP         -9      // Really it is 8.8; negative because current polarity is inverted on Single ESC
+#define TARGET_VOLTAGE_DIVIDER    210
+#define USE_MCP9700
+#define HAVE_CONVERT_TEMPERATURE
+#endif
+
+#ifdef EPROPELLED_6S_4in1_G431_CAN
+#define FIRMWARE_NAME "EP_G4_6S4IN1"
+#define FILE_NAME "EPROPELLED_6S_4in1_G431_CAN"
 #define DEAD_TIME 120
 #define DRONECAN_SUPPORT 1
 #define DRONECAN_NODE_NAME "com.epropelled.esc_4in1"
@@ -85,9 +104,26 @@
 #define USE_SERIAL_TELEMETRY
 #define USE_RGB_LED
 #define CURRENT_OFFSET            1650
-#define MILLIVOLT_PER_AMP         13      // Really it is 13.2
+#define MILLIVOLT_PER_AMP         9     // Really it is 8.8
 #define TARGET_VOLTAGE_DIVIDER    105
 #define USE_NTC
+#define HAVE_CONVERT_TEMPERATURE
+#endif
+
+#ifdef EPROP_SKYLARK_6S_G431_CAN
+#define FIRMWARE_NAME "EP_G4_6SSKY"
+#define FILE_NAME "EPROP_SKYLARK_6S_G431_CAN"
+#define DEAD_TIME 120
+#define DRONECAN_SUPPORT 1
+#define DRONECAN_NODE_NAME "com.epropelled.esc_skylark"
+#define HARDWARE_GROUP_G4_F
+#define TARGET_STALL_PROTECTION_INTERVAL 20000
+#define USE_SERIAL_TELEMETRY
+#define USE_RGB_LED
+#define CURRENT_OFFSET            1650
+#define MILLIVOLT_PER_AMP         -9
+#define TARGET_VOLTAGE_DIVIDER    105
+#define USE_MCP9700
 #define HAVE_CONVERT_TEMPERATURE
 #endif
 
@@ -300,6 +336,35 @@
 #define LOOP_FREQUENCY_HZ 20000
 #define USE_LSE
 #define USE_LSE_BYPASS 1
+#define USE_SERIAL_TELEMETRY
+#endif
+
+#ifdef NES_80A_L431
+#define FIRMWARE_NAME "NES 80A"
+#define FILE_NAME "NES_80A_L431"
+#define DEAD_TIME 120
+#define HARDWARE_GROUP_L4_A
+#define HARDWARE_GROUP_L4_045
+#define TARGET_VOLTAGE_DIVIDER 210
+#define MILLIVOLT_PER_AMP 20
+#define RAMP_SPEED_LOW_RPM 1
+#define RAMP_SPEED_HIGH_RPM 1
+#define LOOP_FREQUENCY_HZ 20000
+#define USE_SERIAL_TELEMETRY
+#endif
+
+#ifdef NES_80A_L431_CAN
+#define FIRMWARE_NAME "NES 80A CAN"
+#define FILE_NAME "NES_80A_L431_CAN"
+#define DEAD_TIME 120
+#define HARDWARE_GROUP_L4_A
+#define HARDWARE_GROUP_L4_045
+#define DRONECAN_SUPPORT 1
+#define TARGET_VOLTAGE_DIVIDER 210
+#define MILLIVOLT_PER_AMP 20
+#define RAMP_SPEED_LOW_RPM 1
+#define RAMP_SPEED_HIGH_RPM 1
+#define LOOP_FREQUENCY_HZ 20000
 #define USE_SERIAL_TELEMETRY
 #endif
 
@@ -871,6 +936,21 @@
 #define USE_SERIAL_TELEMETRY
 #define VOLTAGE_ADC_CHANNEL ADC_CHANNEL_3
 #define VOLTAGE_ADC_PIN GPIO_PINS_3
+#define USE_SERIAL_TELEMETRY
+#endif
+
+#ifdef  SDMODEL_F421
+#define FIRMWARE_NAME "SDMODEL_F421"
+#define FILE_NAME "SDMODEL_F421"
+#define DEAD_TIME 60
+#define HARDWARE_GROUP_AT_540
+#define HARDWARE_GROUP_AT_B
+#define USE_SERIAL_TELEMETRY
+#define VOLTAGE_ADC_CHANNEL ADC_CHANNEL_3
+#define VOLTAGE_ADC_PIN GPIO_PINS_3
+#define TARGET_VOLTAGE_DIVIDER 210
+#define USE_LED_STRIP
+#define WS2812_PIN GPIO_PINS_8
 #define USE_SERIAL_TELEMETRY
 #endif
 
@@ -2887,6 +2967,22 @@
 #define RAMP_SPEED_HIGH_RPM 1
 #endif
 
+#ifdef  TBS_12S_G051
+#define THIRTY_TWO_KB_MEMORY
+#define FILE_NAME "TBS_12S_G051"
+#define FIRMWARE_NAME "TBS 12S G051"
+#define DEAD_TIME 80
+#define TARGET_VOLTAGE_DIVIDER 210
+#define MILLIVOLT_PER_AMP 25
+#define CURRENT_OFFSET 0
+#define HARDWARE_GROUP_G0_A
+#define USE_SERIAL_TELEMETRY
+#define CURRENT_ADC_CHANNEL LL_ADC_CHANNEL_5
+#define VOLTAGE_ADC_CHANNEL LL_ADC_CHANNEL_6
+#define CURRENT_ADC_PIN LL_GPIO_PIN_5
+#define VOLTAGE_ADC_PIN LL_GPIO_PIN_6
+#endif
+
 #ifdef  SP_CRUSTCORE_G071
 #define FILE_NAME "SP_CRUSTCORE_G071"
 #define FIRMWARE_NAME "Crustcore 60"
@@ -3044,14 +3140,14 @@
 #define FILE_NAME "ATOL50A_G071"
 #define FIRMWARE_NAME "ATOL 50A G0 "
 #define DEAD_TIME 60
-#define MILLIVOLT_PER_AMP 20
-#define CURRENT_OFFSET 0
+#define MILLIVOLT_PER_AMP 15
+#define CURRENT_OFFSET 4
 #define HARDWARE_GROUP_G0_A
 #define USE_SERIAL_TELEMETRY
 #define TARGET_VOLTAGE_DIVIDER 121
 #define SIXTY_FOUR_KB_MEMORY
-#define CURRENT_ADC_CHANNEL LL_ADC_CHANNEL_4
-#define CURRENT_ADC_PIN LL_GPIO_PIN_4
+#define CURRENT_ADC_CHANNEL LL_ADC_CHANNEL_5
+#define CURRENT_ADC_PIN LL_GPIO_PIN_5
 #endif
 
 #ifdef  AORC_GP_G071                 // GP version
@@ -3329,6 +3425,7 @@
 #endif
 
 #ifdef GEN_128K_G071
+#define ONE_TWENTY_EIGHT_KB_MEMORY
 #define FILE_NAME "GEN_128K_G071"
 #define FIRMWARE_NAME "G071 DevESC "
 #define DEAD_TIME 60
@@ -3364,6 +3461,7 @@
 #endif
 
 #ifdef DT120_G071
+#define ONE_TWENTY_EIGHT_KB_MEMORY
 #define FILE_NAME "DT120_G071"
 #define FIRMWARE_NAME "G071 120 DT "
 #define DEAD_TIME 120
@@ -3529,13 +3627,13 @@
 #define VOLTAGE_ADC_CHANNEL LL_ADC_CHANNEL_7
 #endif
 
-//FRDM_MCXA153
-#ifdef FRDM_A153
-#define FILE_NAME				"FRDM_A153"
-#define FIRMWARE_NAME           "FRDM_MCXA153"
+//MR_ESC_SINGLE_A13X
+#ifdef MR_ESC_SINGLE_A13X
+#define FILE_NAME				        "MR_ESC_SINGLE_A13X"
+#define FIRMWARE_NAME           "MR A13X"
 #define NEED_INPUT_READY
 #define DEAD_TIME               70
-#define HARDWARE_GROUP_NXP_MCXA153
+#define HARDWARE_GROUP_NXP_MCXA13X
 #define TARGET_VOLTAGE_DIVIDER  100	//10k and 100k, but end voltage is in centivolts
 #define CURRENT_OFFSET          0 	//millivolts
 #define MILLIVOLT_PER_AMP       20
@@ -5635,10 +5733,10 @@
 
 #endif
 
-//NXP hardware group of the MCXA153
-#ifdef     HARDWARE_GROUP_NXP_MCXA153
+//NXP hardware group of the MCXA13X
+#ifdef     HARDWARE_GROUP_NXP_MCXA13X
 
-#define    MCU_A153
+#define    MCU_A13X
 
 //This is the Dshot/PWM input pin
 #define    INPUT_PIN            	2		//P1.2
@@ -5880,16 +5978,28 @@
 #ifdef MCU_G071
 #define STMICRO
 #define CPU_FREQUENCY_MHZ 64
-#ifdef SIXTY_FOUR_KB_MEMORY
-#define EEPROM_START_ADD (uint32_t)0x0800F800
+// All G0 targets use 18 KB RAM.
+#if defined(THIRTY_TWO_KB_MEMORY)
+#define G0_FLASH_SIZE 0x8000
+#elif defined(ONE_TWENTY_EIGHT_KB_MEMORY)
+#define G0_FLASH_SIZE 0x20000
 #else
-#define EEPROM_START_ADD (uint32_t)0x0801F800
+#define G0_FLASH_SIZE 0x10000  // 64 KB is the default
 #endif
+#define G0_RAM_START 0x20000000
+#define G0_RAM_SIZE 0x4800
+#define G0_APP_START 0x08001000  // reserve the first 4 KB for the bootloader
+#define G0_EEPROM_SIZE 0x800
+#define G0_FILENAME_SIZE 0x20
+#define G0_EEPROM_START (0x08000000 + G0_FLASH_SIZE - G0_EEPROM_SIZE)
+#define G0_FILENAME_START (G0_EEPROM_START - G0_FILENAME_SIZE)
+#define G0_APP_SIZE (G0_FILENAME_START - G0_APP_START)
+#define EEPROM_START_ADD ((uint32_t)G0_EEPROM_START)
 #define INTERVAL_TIMER TIM2
 #define TEN_KHZ_TIMER TIM6
 #define UTILITY_TIMER TIM17
 #define COM_TIMER TIM14
-#define APPLICATION_ADDRESS 0x08001000
+#define APPLICATION_ADDRESS G0_APP_START
 #define MAIN_COMP COMP2
 #define EXTI_LINE LL_EXTI_LINE_18
 
@@ -6091,8 +6201,8 @@
 #define USE_ADC
 #endif
 
-//NXP MCXA153/133
-#ifdef MCU_A153
+//NXP MCXA13X
+#ifdef MCU_A13X
 //#define STMICRO
 #define NXP
 #define CPU_FREQUENCY_MHZ   96		//Is the CPU/System clock, main_clk is 192MHz
@@ -6130,7 +6240,7 @@
 #ifdef MCU_CH32V203
 #define WCH
 #define NEED_INPUT_READY
-// #define ERASED_FLASH_BYTE    0x39
+#define ERASED_FLASH_BYTE    0x39                   // erased flash reads 0xE339; configurator defaults write 0xFF
 #define CPU_FREQUENCY_MHZ    48                     //PWM freq is 48MHz, CPU freq is 96MHz
 #define EEPROM_START_ADD     (uint32_t)0x0800f800
 #define INTERVAL_TIMER       TIM4
